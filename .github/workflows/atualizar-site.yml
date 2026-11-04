@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  SHEET_ID: ${{ vars.SHEET_ID || '1QM3D2-lkc-gs3Nh0NCO3fsFNMU6sPbw' }}
+  SHEET_ID: ${{ vars.SHEET_ID || '1QM3_D2-lkc-gs3Nh0NCO3fsFNMU6sPbw' }}
 
 jobs:
   build:
