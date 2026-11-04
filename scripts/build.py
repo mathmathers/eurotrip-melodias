@@ -5,7 +5,7 @@ root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src')
 rd = lambda n: open(os.path.join(root, n), encoding='utf-8').read()
 data = open(sys.argv[1], encoding='utf-8').read()
 json.loads(data)  # valida
-html = rd('head.html') + rd('body1.html') + '<script>\nconst DATA=' + data + ';\n' + rd('content.js') + '\n' + rd('content2.js') + '\n' + rd('app.js') + '\n</script>\n</body></html>\n'
+html = rd('head.html') + rd('body1.html') + '<script>\nconst DATA=' + data + ';\n' + rd('content.js') + '\n' + rd('content2.js') + '\n' + rd('content3.js') + '\n' + rd('app.js') + '\n</script>\n</body></html>\n'
 tok = os.environ.get('SYNC_TOKEN', '').strip()
 if tok:
     html = html.replace("const BUILT='__SYNC_TOKEN__'", "const BUILT='" + tok.replace("'", '') + "'")

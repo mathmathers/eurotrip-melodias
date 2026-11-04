@@ -1,6 +1,6 @@
 <nav class="top" aria-label="Seções"><div class="wrap">
   <a class="brand" href="#inicio">Eurotrip MELODIAS</a>
-  <a href="#roteiros">Roteiros</a><a href="#pendencias">Pendências</a><a href="#financeiro">Financeiro</a><a href="#acerto">Acerto de contas</a><a href="#sol">Sol e clima</a><a href="#passeios">Passeios</a><a href="#estudos">Estudos</a>
+  <a href="#roteiros">Roteiros</a><a href="#pendencias">Pendências</a><a href="#financeiro">Financeiro</a><a href="#acerto">Acerto de contas</a><a href="#sol">Sol e clima</a><a href="#passeios">Passeios</a><a href="#comer">Comer</a><a href="#apps">Apps</a><a href="#estudos">Estudos</a>
   <button class="tbtn" id="syncBtn" type="button" title="Busca a planilha do Drive e atualiza o site">Atualizar</button>
   <button class="tbtn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">Tema</button>
 </div></nav>
@@ -80,6 +80,24 @@
   <p>Os com preço vêm da aba “Todos os Passeios”. Os demais são sugestões, sem valor. Em “reserva recomendada”, vale comprar o ingresso com horário marcado e conferir no site oficial.</p></div>
   <div class="filters" id="pFilter"></div>
   <div class="pgrid" id="pGrid"></div>
+</section>
+
+<section id="comer">
+  <div class="sec-head"><h2>O que comer e onde, por menos de €10</h2>
+  <p>Pratos típicos de cada região, inspirados nos posts que a família salvou, e lugares onde dá para comer bem gastando até cerca de €10 por pessoa. Os preços vêm de guias de 2025 e 2026 e podem ter subido. Confira antes de ir.</p></div>
+  <div class="filters" id="fFilter"></div>
+  <h3 style="margin:8px 0 10px">Pratos típicos</h3>
+  <div class="pgrid" id="dishGrid"></div>
+  <h3 style="margin:26px 0 6px">Onde comer por menos de €10</h3>
+  <p class="small muted" style="margin-bottom:10px">Dica geral: um café em pé no balcão custa cerca de €1, e sentado pode custar bem mais. Em muitos lugares da Itália há “coperto” (taxa de mesa) de €1 a €3 por pessoa. Almoço custa menos que jantar nos mesmos lugares.</p>
+  <div class="pgrid" id="cheapGrid"></div>
+</section>
+
+<section id="apps">
+  <div class="sec-head"><h2>Apps para baixar perto da viagem</h2>
+  <p>Seleção a partir dos posts salvos, com alguns acréscimos. Cada cartão mostra a data sugerida para baixar e testar o login. A data conta a partir do embarque na planilha. Alguns apps vão ficar de fora porque servem só a moradores.</p></div>
+  <div class="filters" id="aFilter"><button type="button" data-a="all" aria-pressed="true">Todos</button><button type="button" data-a="use" aria-pressed="false">Vale baixar</button><button type="button" data-a="skip" aria-pressed="false">Pular</button></div>
+  <div class="pgrid" id="appGrid"></div>
 </section>
 
 <section id="estudos">

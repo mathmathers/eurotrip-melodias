@@ -234,13 +234,36 @@ function renderPend(){
     '<tr class="grp"><td colspan="2">Total a pagar nestas categorias</td><td class="r">'+brl(open.reduce((a,x)=>a+x.brl,0))+'</td><td></td></tr></tbody></table></div><p class="small muted" style="margin-top:8px">A alimentação (R$ '+nf(0,0).format(F.cats[3].total)+') é gasto na viagem, então não entra aqui.</p>';
   $('#pendBody').innerHTML=h;
 }
+
+/* ====== comer e apps ====== */
+let fCity='all', aMode='all';
+function renderFood(){
+  const keys=['lisboa','roma','florenca','veneza','milao','paris'];
+  $('#fFilter').innerHTML='<button type="button" data-c="all" aria-pressed="'+(fCity==='all')+'">Todos</button>'+keys.map(k=>'<button type="button" data-c="'+k+'" aria-pressed="'+(fCity===k)+'">'+CITIES[k].name+'</button>').join('');
+  let d='',c='';
+  for(const k of keys){ if(fCity!=='all'&&fCity!==k)continue;
+    DISHES[k].forEach(x=>{d+='<div class="pc"><span class="small muted">'+CITIES[k].name+'</span><h4>'+esc(x[0])+'</h4><p class="small">'+esc(x[1])+'</p>'+(x[2]?'<div class="meta"><span class="chip book">'+esc(x[2])+'</span></div>':'')+'</div>'});
+    CHEAP[k].forEach(x=>{c+='<div class="pc"><span class="small muted">'+CITIES[k].name+' · '+esc(x[1])+'</span><h4>'+esc(x[0])+'</h4><p class="small">'+esc(x[2])+'</p><div class="meta">'+(x[3]?'<span class="chip ok">'+esc(x[3])+'</span>':'')+'</div>'+(x[4]?'<span class="small muted">'+esc(x[4])+'</span>':'')+'</div>'});
+  }
+  $('#dishGrid').innerHTML=d; $('#cheapGrid').innerHTML=c;
+}
+function renderApps(){
+  const base=addD(pd(SD.base),1), fm=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'short'}).replace('.','');
+  let h='';
+  APPS.filter(a=>aMode==='all'||(aMode==='skip')===!!a.skip).sort((x,y)=>(!!x.skip-!!y.skip)||(y.when-x.when)).forEach(a=>{
+    const when=a.skip?'':'Baixar até '+fm(addD(base,-a.when));
+    h+='<div class="pc"><span class="small muted">'+esc(a.where)+'</span><h4>'+esc(a.n)+'</h4><p class="small">'+esc(a.use)+'</p><div class="meta"><span class="chip '+(a.skip?'':a.tag==='Essencial'?'ok':'book')+'">'+esc(a.tag)+'</span>'+(when?'<span class="chip todo">'+when+'</span>':'')+'</div></div>'});
+  $('#appGrid').innerHTML=h;
+}
 /* ====== events ====== */
-function renderAll(){renderHero();renderRoteiros();renderPend();renderFin();renderAcerto();renderSun();renderPasseios();renderStudy()}
+function renderAll(){renderHero();renderRoteiros();renderPend();renderFin();renderAcerto();renderSun();renderPasseios();renderFood();renderApps();renderStudy()}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t)return;
   if(t.closest('#ctabs')){curCountry=+t.dataset.i;renderRoteiros()}
   else if(t.closest('#exFilter')){exFilter=t.dataset.f;$$('#exFilter button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderFin()}
   else if(t.closest('#pFilter')){pCity=t.dataset.c;renderPasseios()}
+  else if(t.closest('#fFilter')){fCity=t.dataset.c;renderFood()}
+  else if(t.closest('#aFilter')){aMode=t.dataset.a;$$('#aFilter button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderApps()}
 });
 document.addEventListener('change',e=>{
   const i=e.target;if(i.matches('input[data-p]')){pchk[i.dataset.p]=i.checked;try{localStorage.setItem('eurotrip-pend',JSON.stringify(pchk))}catch(er){}i.closest('.pend').classList.toggle('done',i.checked)}
