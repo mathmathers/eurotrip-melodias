@@ -1,0 +1,91 @@
+<nav class="top" aria-label="Seções"><div class="wrap">
+  <a class="brand" href="#inicio">Eurotrip MELODIAS</a>
+  <a href="#roteiros">Roteiros</a><a href="#pendencias">Pendências</a><a href="#financeiro">Financeiro</a><a href="#acerto">Acerto de contas</a><a href="#sol">Sol e clima</a><a href="#passeios">Passeios</a><a href="#estudos">Estudos</a>
+  <button class="tbtn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">Tema</button>
+</div></nav>
+
+<header class="hero" id="inicio"><div class="wrap">
+  <div class="grid">
+    <div>
+      <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div><h1>Eurotrip<br>MELODIAS</h1>
+      <p class="sub" id="heroSub"></p>
+      <div class="count" id="countdown"></div>
+    </div>
+    <div class="board" id="board" role="table" aria-label="Quadro de cidades e datas"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="wrap">
+<section id="roteiros">
+  <div class="sec-head"><h2>Roteiros por país</h2>
+  <p>Ponto cheio: está na planilha (passeios, trechos e o dia 2 em Lisboa). Ponto vazado: sugestão. O dia em que cada passeio cai é sugestão nossa, para discutirmos. As datas seguem as noites de hospedagem da planilha. Os restaurantes são sugestões: confira horário, cardápio e reserva.</p></div>
+  <div class="tabs" id="ctabs" role="tablist"></div>
+  <div id="legs"></div>
+  <div id="croteiro"></div>
+</section>
+
+<section id="pendencias">
+  <div class="sec-head"><h2>Pendências e itens obrigatórios</h2>
+  <p>O que ainda precisa ser pago, contratado ou providenciado. Quando o item consta na planilha, a situação vem dela; a caixa de seleção é só sua e fica salva neste navegador.</p></div>
+  <div id="pendBody"></div>
+</section>
+
+<section id="financeiro">
+  <div class="sec-head"><h2>Financeiro</h2>
+  <p>Valores da aba Despesas da planilha, convertidos para reais pelas cotações abaixo (não são a cotação do dia).</p></div>
+  <div class="card" style="margin-bottom:16px">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Quanto já foi pago</b><span class="muted num" id="paidPct"></span></div>
+    <div class="prog" style="margin:10px 0 6px" id="progBar"></div>
+    <div class="legend" id="progLeg"></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-bottom:14px">Por categoria</h3><div class="bars" id="catBars"></div>
+      <div class="legend"><span><span class="sw" style="background:var(--ink)"></span>já pago</span><span><span class="sw" style="background:var(--ink);opacity:.35"></span>falta pagar</span></div></div>
+    <div class="card"><h3 style="margin-bottom:10px">Por forma de pagamento</h3><div id="methods"></div>
+      <h3 style="margin:18px 0 6px">Por moeda</h3><div id="curs"></div></div>
+  </div>
+  <h3 style="margin:26px 0 10px">Todos os itens</h3>
+  <div class="filters" id="exFilter"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="paid" aria-pressed="false">Já pagos</button><button type="button" data-f="todo" aria-pressed="false">Falta pagar</button></div>
+  <div class="tw"><table><thead><tr><th>Item</th><th class="r">Qtd × valor</th><th class="r">Total (R$)</th><th>Pagamento</th><th>Situação</th></tr></thead><tbody id="exBody"></tbody></table></div>
+  <p class="small muted" style="margin-top:10px" id="ratesNote"></p>
+  <div class="noprint" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <button class="btn ghost" type="button" id="loadBtn">Atualizar com a planilha</button>
+    <button class="btn ghost" type="button" id="resetBtn" hidden>Voltar aos dados originais</button>
+    <input type="file" id="fileIn" accept=".xlsx,.xlsm" hidden>
+    <span class="small muted" id="loadInfo">Escolha o arquivo .xlsx atualizado (Despesas, Acerto de Contas e Tabelas são relidos neste aparelho; nada é enviado a lugar nenhum).</span>
+  </div>
+</section>
+
+<section id="acerto">
+  <div class="sec-head"><h2>Quem paga quem</h2>
+  <p>Vem da aba “Acerto de Contas” da planilha, incluindo a visão mês a mês das parcelas. Saldo positivo: a pessoa pagou a mais e tem a receber. Negativo: deve.</p></div>
+  <div id="acBody"></div>
+</section>
+
+<section id="sol">
+  <div class="sec-head"><h2>Sol e clima</h2>
+  <p>Horários aproximados do nascer e do pôr do sol no meio da estadia em cada cidade (horário local, já com horário de verão) e as médias de maio para as temperaturas.</p></div>
+  <div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:6px">Temperaturas médias de maio</h3>
+    <p class="small muted">Barra = da mínima à máxima média diária (°C), normais 1991–2020.</p><div id="climChart"></div></div>
+  <div class="grid3 sunc" id="sunCards"></div>
+  <p class="small muted" style="margin-top:12px">Horários calculados astronomicamente e arredondados a 5 minutos; ao longo da estadia mudam alguns minutos. Nuvens e relevo não entram. “Luz dourada” = Sol a menos de 6° do horizonte, boa hora para fotos. Hora de Brasília = horário local − 4 h em Lisboa e − 5 h na Itália e na França.</p>
+  <p class="small muted" id="climSrc"></p>
+</section>
+
+<section id="passeios">
+  <div class="sec-head"><h2>Passeios</h2>
+  <p>Os com preço vêm da aba “Todos os Passeios”. Os demais são sugestões, sem valor. Em “reserva recomendada”, vale comprar o ingresso com horário marcado e conferir no site oficial.</p></div>
+  <div class="filters" id="pFilter"></div>
+  <div class="pgrid" id="pGrid"></div>
+</section>
+
+<section id="estudos">
+  <div class="sec-head"><h2>O que estudar antes de ir</h2>
+  <p>Para cada lugar, os pontos que mais rendem quando já se conhece a história. Marque o que já estudou (fica salvo só neste navegador).</p></div>
+  <div class="card" style="margin-bottom:16px"><h3 style="margin-bottom:8px">Sugestão de cronograma</h3><div id="studyPlan"></div></div>
+  <div id="studyBody"></div>
+</section>
+</main>
+<footer><div class="wrap"><p id="upd" style="font-weight:600"></p><p>Feito para as famílias Melo e Dias. Fontes do clima: IPMA (Lisboa), WMO/NOAA e Climates to Travel (Itália), Météo-France via Wikipédia (Paris). Datas e ordem das cidades derivam das noites de hospedagem da planilha e podem ser ajustadas.</p></div></footer>
+<div id="toast" class="toast" hidden role="status"></div>

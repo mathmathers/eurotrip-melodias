@@ -1,0 +1,50 @@
+name: Atualizar site da viagem
+
+on:
+  schedule:
+    - cron: '17 * * * *'     # a cada hora (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch:          # botão "Run workflow" para atualizar na hora
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  SHEET_ID: ${{ vars.SHEET_ID || '1QM3D2-lkc-gs3Nh0NCO3fsFNMU6sPbw' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openpyxl
+      - name: Baixar a planilha do Drive
+        run: python scripts/baixar.py "$SHEET_ID" planilha.xlsx
+      - name: Ler a planilha
+        run: python scripts/extract.py planilha.xlsx dados.json
+      - name: Gerar o site
+        run: python scripts/build.py dados.json dist/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
