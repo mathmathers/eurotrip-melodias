@@ -33,6 +33,8 @@ jobs:
       - name: Ler a planilha
         run: python scripts/extract.py planilha.xlsx dados.json
       - name: Gerar o site
+        env:
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
         run: python scripts/build.py dados.json dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

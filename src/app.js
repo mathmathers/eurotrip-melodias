@@ -299,7 +299,8 @@ try{if(DATA.updated){$('#upd').textContent='Dados da planilha atualizados em '+n
 (function(){
   const REPO='mathmathers/eurotrip-melodias', WF='atualizar-site.yml', KEY='eurotrip_gh_token';
   const toast=(m,keep)=>{const t=$('#toast');t.innerHTML=m;t.hidden=false;clearTimeout(toast.t);if(!keep)toast.t=setTimeout(()=>t.hidden=true,6000)};
-  const get=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+  const BUILT='__SYNC_TOKEN__';const built=()=>BUILT.startsWith('github_pat_')||BUILT.startsWith('ghp_')?BUILT:'';
+  const get=()=>built()||(()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}})();
   const set=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
   const api=(p,o={})=>fetch('https://api.github.com/repos/'+REPO+p,Object.assign({},o,{headers:{Accept:'application/vnd.github+json','Authorization':'Bearer '+get(),'X-GitHub-Api-Version':'2022-11-28'}}));
   let busy=false;
@@ -315,7 +316,7 @@ try{if(DATA.updated){$('#upd').textContent='Dados da planilha atualizados em '+n
       const t0=Date.now()-5000;
       toast('Pedindo atualização ao GitHub…',true);
       const r=await api('/actions/workflows/'+WF+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
-      if(r.status===401||r.status===403||r.status===404){set('');throw new Error('Token recusado ou sem permissão. Clique de novo para informar outro.')}
+      if(r.status===401||r.status===403||r.status===404){if(built())throw new Error('O token do site foi recusado (expirou?). Avise o Matheus para renovar.');set('');throw new Error('Token recusado ou sem permissão. Clique de novo para informar outro.')}
       if(!r.ok)throw new Error('GitHub respondeu '+r.status);
       toast('Lendo a planilha e gerando o site… (cerca de 1 minuto)',true);
       let id=null,tries=0;
