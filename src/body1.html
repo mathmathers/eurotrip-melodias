@@ -1,6 +1,7 @@
 <nav class="top" aria-label="Seções"><div class="wrap">
   <a class="brand" href="#inicio">Eurotrip MELODIAS</a>
   <a href="#roteiros">Roteiros</a><a href="#pendencias">Pendências</a><a href="#financeiro">Financeiro</a><a href="#acerto">Acerto de contas</a><a href="#sol">Sol e clima</a><a href="#passeios">Passeios</a><a href="#estudos">Estudos</a>
+  <button class="tbtn" id="syncBtn" type="button" title="Busca a planilha do Drive e atualiza o site">Atualizar</button>
   <button class="tbtn" id="themeBtn" type="button" aria-label="Alternar tema claro e escuro">Tema</button>
 </div></nav>
 
@@ -53,6 +54,7 @@
     <button class="btn ghost" type="button" id="loadBtn">Atualizar com a planilha</button>
     <button class="btn ghost" type="button" id="resetBtn" hidden>Voltar aos dados originais</button>
     <input type="file" id="fileIn" accept=".xlsx,.xlsm" hidden>
+    <button class="btn" type="button" id="syncBtn2">Atualizar agora (Drive)</button>
     <span class="small muted" id="loadInfo">Escolha o arquivo .xlsx atualizado (Despesas, Acerto de Contas e Tabelas são relidos neste aparelho; nada é enviado a lugar nenhum).</span>
   </div>
 </section>
@@ -87,5 +89,6 @@
   <div id="studyBody"></div>
 </section>
 </main>
+<div id="toast" class="toast noprint" role="status" aria-live="polite" hidden></div>
 <footer><div class="wrap"><p id="upd" style="font-weight:600"></p><p>Feito para as famílias Melo e Dias. Fontes do clima: IPMA (Lisboa), WMO/NOAA e Climates to Travel (Itália), Météo-France via Wikipédia (Paris). Datas e ordem das cidades derivam das noites de hospedagem da planilha e podem ser ajustadas.</p></div></footer>
 <div id="toast" class="toast" hidden role="status"></div>

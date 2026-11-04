@@ -294,3 +294,47 @@ $('#fileIn').addEventListener('change',async e=>{
 $('#resetBtn').addEventListener('click',()=>{SD=S0;renderAll();$('#resetBtn').hidden=true;$('#loadInfo').textContent='Mostrando os dados originais do site.'});
 renderAll();
 try{if(DATA.updated){$('#upd').textContent='Dados da planilha atualizados em '+new Date(DATA.updated).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'})+' (Brasília).'}}catch(e){}
+
+/* ===== Botão "Atualizar": dispara o workflow no GitHub e recarrega quando o site novo estiver no ar ===== */
+(function(){
+  const REPO='mathmathers/eurotrip-melodias', WF='atualizar-site.yml', KEY='eurotrip_gh_token';
+  const toast=(m,keep)=>{const t=$('#toast');t.innerHTML=m;t.hidden=false;clearTimeout(toast.t);if(!keep)toast.t=setTimeout(()=>t.hidden=true,6000)};
+  const get=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
+  const set=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
+  const api=(p,o={})=>fetch('https://api.github.com/repos/'+REPO+p,Object.assign({},o,{headers:{Accept:'application/vnd.github+json','Authorization':'Bearer '+get(),'X-GitHub-Api-Version':'2022-11-28'}}));
+  let busy=false;
+  async function sync(){
+    if(busy)return;
+    if(location.protocol==='file:'){toast('Esta função só funciona no site publicado (endereço github.io).');return}
+    if(!get()){
+      const t=prompt('Primeiro uso neste aparelho.\nCole o token do GitHub (permissão "Actions: Read and write" só neste repositório).\nEle fica guardado apenas neste navegador:');
+      if(!t)return; set(t.trim());
+    }
+    busy=true;$$('#syncBtn,#syncBtn2').forEach(b=>b.disabled=true);
+    try{
+      const t0=Date.now()-5000;
+      toast('Pedindo atualização ao GitHub…',true);
+      const r=await api('/actions/workflows/'+WF+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main'})});
+      if(r.status===401||r.status===403||r.status===404){set('');throw new Error('Token recusado ou sem permissão. Clique de novo para informar outro.')}
+      if(!r.ok)throw new Error('GitHub respondeu '+r.status);
+      toast('Lendo a planilha e gerando o site… (cerca de 1 minuto)',true);
+      let id=null,tries=0;
+      while(tries++<60){
+        await new Promise(s=>setTimeout(s,5000));
+        const l=await api('/actions/workflows/'+WF+'/runs?event=workflow_dispatch&per_page=5');
+        if(!l.ok)continue;
+        const j=await l.json();
+        const run=(j.workflow_runs||[]).find(x=>new Date(x.created_at).getTime()>=t0);
+        if(!run)continue;
+        id=run.id;
+        if(run.status==='completed'){
+          if(run.conclusion==='success'){toast('Pronto! Recarregando…',true);setTimeout(()=>{location.href=location.pathname+'?v='+Date.now()+location.hash},1500);return}
+          throw new Error('A atualização falhou. Veja o erro em <a href="'+run.html_url+'" target="_blank" rel="noopener">Actions</a>.');
+        }
+      }
+      throw new Error('Demorou mais que o esperado. Recarregue a página em alguns minutos.');
+    }catch(e){toast(e.message)}
+    finally{busy=false;$$('#syncBtn,#syncBtn2').forEach(b=>b.disabled=false)}
+  }
+  $('#syncBtn').addEventListener('click',sync);$('#syncBtn2').addEventListener('click',sync);
+})();
