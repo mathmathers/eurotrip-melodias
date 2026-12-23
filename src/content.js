@@ -22,39 +22,40 @@ const COUNTRIES = [
 const P='plan', S='sug';
 const DAYS = {
  lisboa:[
-  {t:'Voo para Lisboa', it:[['21:00','Voo Brasil → Lisboa (saída à noite, chegada no dia seguinte)',P],['','A planilha de itinerário diz VCP–LIS e a de despesas diz GRU–LIS: confirmar o aeroporto',S]]},
-  {t:'Chegada e centro histórico', it:[['11:00','Chegada em Lisboa (LIS)',P],['13:00','Check-in no Airbnb',P],['13:30','Almoço no centro de Lisboa',P],['15:00','Caminhada pela Praça do Comércio até a Rua Augusta',P],['16:30','Chiado: café A Brasileira e a estátua de Fernando Pessoa',P],['21:00','Jantar com fado',P]]},
-  {t:'Alfama e Belém', it:[['Manhã','Alfama: Sé, Miradouro de Santa Luzia e Castelo de São Jorge',S],['Tarde','Belém: Mosteiro dos Jerónimos, Torre de Belém e pastéis de Belém',S],['Fim de tarde','Pôr do sol no Cais das Colunas; livraria Bertrand, no Chiado, tida como a mais antiga do mundo em funcionamento',S]]},
-  {t:'Rumo à Itália', it:[['Manhã','Café da manhã sem pressa e últimas compras',S],['Dia','Voo Lisboa → Roma (ainda não consta nas despesas)',S]]}
+   {t:'Voo para Lisboa', it:[['21:00','Voo Brasil → Lisboa (saída à noite, chegada no dia seguinte)',P],['','A planilha de itinerário diz VCP–LIS e a de despesas diz GRU–LIS: confirmar o aeroporto',S]]},
+   {t:'Chegada e centro histórico', it:[['11:00','Chegada em Lisboa (LIS)',P],['13:00','Almoço no centro de Lisboa',P],['15:00','Caminhada pela Praça do Comércio até a Rua Augusta',P],['16:00','Check-in no Airbnb (a partir das 16h)',P],['17:30','Chiado: café A Brasileira e a estátua de Fernando Pessoa',S],['Noite','Livre para visitar conhecidos em Lisboa',P]]},
+   {t:'Alfama e Belém', it:[['Manhã','Alfama: Sé, Miradouro de Santa Luzia e Castelo de São Jorge',S],['Tarde','Belém: Mosteiro dos Jerónimos, Torre de Belém e pastéis de Belém',S],['Fim de tarde','Pôr do sol no Cais das Colunas; livraria Bertrand, no Chiado, tida como a mais antiga do mundo em funcionamento',S],['Nota','Roteiro de Lisboa ainda a ser definido por completo',S]]},
+   {t:'Sintra', it:[['Dia','Passeio a Sintra (já comprado, presente da Vera)',P],['Nota','Palácio da Pena e Quinta da Regaleira costumam ser os pontos fortes; confira horário de saída e ponto de encontro no voucher',S]]},
+   {t:'Rumo à Itália', it:[['Manhã','Café da manhã sem pressa e últimas compras',S],['Dia','Voo Lisboa → Roma (ainda não consta nas despesas)',S]]}
  ],
- roma:[
-  {t:'Chegada em Roma', it:[['Tarde','Check-in, Piazza Navona e Panteão',S],['Noite','Fontana di Trevi iluminada',P]]},
-  {t:'Vaticano', it:[['Manhã','Museus Vaticanos e Capela Sistina, ingresso sem fila (sem guia)',P],['Tarde','Basílica de São Pedro e a ponte de Castel Sant’Angelo',S],['Nota','Às quartas há audiência geral do Papa na Praça São Pedro; por isso o Vaticano ficou na terça',S]]},
-  {t:'Roma antiga', it:[['Manhã','Coliseu + Monte Palatino + Fórum Romano, sem tour',P],['Tarde','Bairro Monti e a colina do Capitólio',S],['Fim de tarde','Pôr do sol no Janículo',S]]},
-  {t:'Arte e catacumbas', it:[['Manhã','Galleria Borghese, com horário marcado (sem guia), e Villa Borghese',P],['Tarde','Catacumbas de São Calixto, na Via Ápia',P],['Fim de tarde','Escadaria da Praça de Espanha e a livraria laFeltrinelli',P]]},
-  {t:'Rumo a Florença', it:[['Manhã','Último cappuccino e gelato',S],['Dia','Trem Roma → Florença (cerca de 1h30)',P]]}
- ],
- florenca:[
-  {t:'Chegada em Florença', it:[['Tarde','Ponte Vecchio e Piazza della Signoria',S],['Fim de tarde','Pôr do sol no Piazzale Michelangelo',S]]},
-  {t:'Duomo e Davi', it:[['Manhã','Tour guiado pelo Duomo: cúpula de Brunelleschi e Batistério',P],['Tarde','Galleria dell’Accademia com tour guiado (o Davi)',P],['Noite','Passeio pelo Oltrarno',S]]},
-  {t:'Uffizi e Oltrarno', it:[['Manhã','Galeria Uffizi (reserva recomendada)',S],['Tarde','Jardim de Boboli e a Piazza Santo Spirito',S],['Extra','Livraria Todo Modo',S]]},
-  {t:'Toscana de carro', it:[['Manhã','Retirada do carro alugado; Chianti e San Gimignano',P],['Tarde','Siena: Piazza del Campo, Catedral e Biblioteca Piccolomini',P],['Nota','Segundas-feiras Uffizi e Accademia fecham; por isso o dia de carro cai aqui',S]]},
-  {t:'Rumo a Veneza', it:[['Manhã','Mercato Centrale e compras de couro',S],['Dia','Trem Florença → Veneza (cerca de 2h)',P]]}
- ],
+  roma:[
+   {t:'Chegada em Roma', it:[['Dia','Chegada (voo Lisboa → Roma: horário ainda a definir) e almoço tranquilo na rua',P],['15:00','Check-in no Airbnb (a partir das 15h)',P],['Tarde','Ida ao mercado para as compras da casa',P],['17:00','Monumento a Vittorio Emanuele II (Vittoriano) e o terraço panorâmico',P],['Noite','Jantar e depois o Coliseu iluminado, por fora',P]]},
+   {t:'Coliseu e Roma antiga', it:[['08:30','Coliseu + Monte Palatino + Fórum Romano, sem tour',P],['13:00','Almoço',P],['15:00','Catacumbas de São Calixto e Circo Máximo, se possível',P],['Alerta','As Catacumbas de São Calixto fecham às quartas, e 12/05/2027 é quarta. Opções: as de São Sebastião, na mesma Via Ápia (abertas de segunda a sábado, 10h às 16h30), ou trocar o dia',S],['Noite','Voltar para casa e jantar em casa',P]]},
+   {t:'Vaticano', it:[['Dia','Dia inteiro reservado para o Vaticano: Museus Vaticanos e Capela Sistina (ingresso sem fila, sem guia), Basílica de São Pedro e a ponte de Castel Sant’Angelo',P],['Nota','Às quartas há audiência geral do Papa; por isso o Vaticano está na quinta',S]]},
+   {t:'Centro histórico e Galleria Borghese', it:[['08:30','Fontana di Trevi, ainda com poucos turistas',P],['09:15','Panteão',P],['10:30','Livraria laFeltrinelli e um café',P],['12:00','Almoço perto da Piazza Navona',S],['13:15','Castel Sant’Angelo (cerca de 1h30)',P],['16:30','Passeio pelos jardins da Villa Borghese',S],['17:00','Galleria Borghese (turno das 17h, ingresso com horário marcado, duração de 2h)',P],['19:15','Pôr do sol no terraço do Pincio, com vista para a Piazza del Popolo',S],['Nota','Horários sugeridos para não haver correria. A Borghese tem turnos de 2h (9h, 11h, 13h, 15h e 17h) e esgota: reserve com semanas de antecedência',S]]},
+   {t:'Rumo a Florença', it:[['Madrugada','Sair do Airbnb por volta das 5h45 em direção à estação Termini (táxi)',S],['06:50','Trem Roma → Florença, chegada às 08:31 (Trainline, comprado)',P]]}
+  ],
+  florenca:[
+   {t:'Chegada em Florença', it:[['06:50','Trem Roma → Florença, chegada às 08:31 (Trainline, comprado)',P],['09:00','Deixar as malas (o check-in só abre às 15h) e café da manhã',S],['Manhã e tarde','Dia reservado para os locais gratuitos: Piazza del Duomo por fora, Piazza della Signoria, Loggia dei Lanzi e Ponte Vecchio',P],['15:00','Check-in no Airbnb (a partir das 15h)',P],['Fim de tarde','Piazzale Michelangelo e a Basílica de San Miniato al Monte, também gratuitos',S],['Noite','Passeio pelo Oltrarno e Piazza Santo Spirito',S]]},
+   {t:'Accademia, Mercato e livrarias', it:[['09:00','Galleria dell’Accademia (o Davi, cerca de 1h30). Alternativa: Uffizi, que pede umas 3h e outra manhã',P],['11:00','Primeira Farmácia do Mundo (Officina Profumo-Farmaceutica de Santa Maria Novella, cerca de 45 min)',P],['12:30','Mercato Centrale: almoço com várias opções no mesmo salão',P],['14:30','Livraria Cinema Odeon, parada tranquila com café',P],['Tarde','Tempo livre e gelato; Boboli e Santo Spirito se sobrar energia',S],['Nota','Horários sugeridos para não correr. Reserve o ingresso da Accademia',S]]},
+   {t:'Pisa e Lucca', it:[['Dia','Pisa: Praça dos Milagres (Torre, Catedral e Batistério). Lucca: muralhas e Piazza dell’Anfiteatro',P],['Nota','Segunda-feira: Uffizi e Accademia fecham, então o dia fora cai bem aqui',S],['Nota','O aluguel de carro (R$ 600) está na planilha: confirmar para quais dias vale',S]]},
+   {t:'Siena e San Gimignano', it:[['Dia','San Gimignano e Siena: Piazza del Campo, Catedral e Biblioteca Piccolomini',P],['Nota','Cuidado com as ZTL (zonas de tráfego restrito) ao entrar nas cidades de carro',S]]},
+   {t:'Rumo a Veneza', it:[['Manhã','Café da manhã e malas prontas',S],['10:39','Trem Florença → Veneza, chegada às 12:42 (Trainline, comprado)',P]]}
+  ],
  veneza:[
-  {t:'Chegada em Veneza', it:[['Tarde','Vaporetto linha 1 pelo Grande Canal e Ponte di Rialto',S],['Fim de tarde','Pôr do sol nas Zattere',S]]},
-  {t:'São Marcos e Dorsoduro', it:[['Manhã','Basílica de São Marcos e Palácio Ducal com a Ponte dos Suspiros (cedo, com reserva)',S],['Tarde','Dorsoduro e a livraria Acqua Alta',S]]},
-  {t:'Ilhas da laguna', it:[['Dia','Murano (vidro), Burano (casas coloridas) e Torcello, de vaporetto',S]]},
-  {t:'Rumo a Milão', it:[['Manhã','Cannaregio e o antigo Gueto',S],['Dia','Trem Veneza → Milão (cerca de 2h30; ainda não consta nas despesas)',S]]}
+   {t:'Chegada em Veneza', it:[['10:39','Trem Florença → Veneza, chegada às 12:42 (Trainline, comprado)',P],['Tarde','Almoço e passeio perto da estação até o check-in',S],['16:00','Check-in no Airbnb (a partir das 16h)',P],['Fim de tarde','Vaporetto linha 1 pelo Grande Canal e Ponte di Rialto; pôr do sol nas Zattere',S]]},
+   {t:'São Marcos e Dorsoduro', it:[['Manhã','Basílica de São Marcos e Palácio Ducal com a Ponte dos Suspiros (cedo, com reserva)',S],['Tarde','Dorsoduro e a livraria Acqua Alta',S]]},
+   {t:'Ilhas da laguna', it:[['Dia','Murano (vidro), Burano (casas coloridas) e Torcello, de vaporetto',S],['Fim de tarde','Cannaregio e o antigo Gueto, no caminho de volta',S]]},
+   {t:'Rumo a Milão', it:[['Véspera','Malas prontas: o trem sai às 09:09',S],['09:09','Trem Veneza → Milão, chegada às 11:26 (Trainline, comprado)',P]]}
  ],
  milao:[
-  {t:'Chegada em Milão', it:[['Fim de tarde','Navigli e aperitivo à beira do canal',S]]},
-  {t:'Duomo e Última Ceia', it:[['Manhã','A Última Ceia de Leonardo (reservar com meses de antecedência)',S],['Tarde','Duomo e terraços, Galleria Vittorio Emanuele II e Quadrilátero da moda',S]]},
-  {t:'Lago de Como', it:[['Dia','Passeio ao Lago de Como: trem até Varenna e barco até Bellagio',P]]},
-  {t:'Rumo a Paris', it:[['Manhã','Castelo Sforzesco e Parco Sempione',S],['Dia','Voo Milão → Paris',P]]}
+   {t:'Chegada em Milão', it:[['09:09','Trem Veneza → Milão, chegada às 11:26 (Trainline, comprado)',P],['11:30','Almoço e malas: o check-in no Airbnb só abre às 14h',S],['14:00','Check-in no Airbnb (a partir das 14h)',P],['Fim de tarde','Navigli e aperitivo à beira do canal',S]]},
+   {t:'Duomo e Última Ceia', it:[['Manhã','A Última Ceia de Leonardo (reservar com meses de antecedência)',S],['Tarde','Duomo e terraços, Galleria Vittorio Emanuele II e Quadrilátero da moda',S]]},
+   {t:'Lago de Como', it:[['Dia','Lago de Como: transfer até o lago e passeio simples de barco (já comprado, R$ 2.096,76 para os 4)',P],['Nota','Data e horário do transfer: conferir no voucher',S]]},
+   {t:'Rumo a Paris', it:[['Véspera','Deixe as malas prontas: o trem sai cedo e o café da manhã não vai caber',S],['06:09','Trem Milão → Paris, chegada às 13:22 (Trainline, comprado)',P]]}
  ],
  paris:[
-  {t:'Chegada em Paris', it:[['Tarde','Check-in; passeio pela Île Saint-Louis e o Marais',S]]},
+   {t:'Chegada em Paris', it:[['06:09','Trem Milão → Paris, chegada às 13:22 (Trainline, comprado)',P],['15:00','Check-in no Airbnb (a partir das 15h). Se chegar antes, deixe as malas ou almoce primeiro',P],['Fim de tarde','Passeio pela Île Saint-Louis e o Marais',S]]},
   {t:'Torre Eiffel e Sena', it:[['Manhã','Torre Eiffel, Trocadéro e Champs-Élysées até o Arco do Triunfo',P],['Noite','Jantar no Rio Sena (2 pessoas)',P],['Nota','O Louvre fecha às terças, por isso ele fica para quarta',S]]},
   {t:'Louvre', it:[['Manhã','Museu do Louvre',P],['Tarde','Jardim das Tulherias; Musée d’Orsay como opção',S]]},
   {t:'Paris histórica', it:[['Manhã','Notre-Dame (por fora), Sainte-Chapelle e Quartier Latin',S],['Tarde','Livraria Shakespeare and Company',S],['Fim de tarde','Pôr do sol em Montmartre, Sacré-Cœur',S]]},
@@ -62,13 +63,14 @@ const DAYS = {
  ]
 };
 const FLIGHT_DAY = DAYS.lisboa.shift();
+const CHECKIN = {lisboa:16, roma:15, florenca:15, veneza:16, milao:14, paris:15};
 const LEGS = [
   {from:'Brasil',to:'Lisboa',how:'Voo',key:'GRU',ok:true},
   {from:'Lisboa',to:'Roma',how:'Voo',ok:false},
-  {from:'Roma',to:'Florença',how:'Trem',key:'Roma - Flor',ok:true},
-  {from:'Florença',to:'Veneza',how:'Trem',key:'Flor',ok:true},
-  {from:'Veneza',to:'Milão',how:'Trem',ok:false},
-  {from:'Milão',to:'Paris',how:'Voo',key:'Milão - Paris',ok:true},
+  {from:'Roma',to:'Florença',how:'Trem',key:'Trem Roma - Flor',time:'06:50 às 08:31',ok:true},
+  {from:'Florença',to:'Veneza',how:'Trem',key:'Trem Florença - Veneza',time:'10:39 às 12:42',ok:true},
+  {from:'Veneza',to:'Milão',how:'Trem',key:'Trem Veneza - Milão',time:'09:09 às 11:26',ok:true},
+  {from:'Milão',to:'Paris',how:'Trem',key:'Trem Milão - Paris',time:'06:09 às 13:22',ok:true},
   {from:'Paris',to:'Brasil',how:'Voo',key:'PAR',ok:true}
 ];
 const PASSEIOS_EXTRA = [

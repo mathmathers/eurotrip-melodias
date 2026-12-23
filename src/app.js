@@ -76,13 +76,14 @@ function renderRoteiros(){
     return '<button type="button" role="tab" aria-selected="'+(i===curCountry)+'" data-i="'+i+'">'+c.name+' <span class="small" style="font-weight:400">'+dm(ss[0].start)+' a '+dm(ss[ss.length-1].end)+' · '+n+' noites</span></button>'}).join('');
   const rate=k=>SD.expenses;
   const legs=LEGS.map(l=>{const ex=l.key?SD.expenses.find(e=>e.cat==='Transporte'&&e.name.indexOf(l.key)>=0):null;
-    return '<tr><td>'+l.from+' → '+l.to+'</td><td>'+l.how+'</td><td>'+(ex?'Na planilha: '+money(ex.cur,ex.unit)+' por pessoa':'<span class="chip todo">Ainda a definir</span>')+'</td></tr>'}).join('');
+    const val=ex?(ex.qty===1?money(ex.cur,ex.unit)+' para os 4':money(ex.cur,ex.unit)+' por pessoa'):'';
+    return '<tr><td>'+l.from+' → '+l.to+(l.time?'<br><span class="small muted">'+l.time+'</span>':'')+'</td><td>'+l.how+'</td><td>'+(ex?(ex.paid?'<span class="chip ok">Comprado</span> ':'')+val:'<span class="chip todo">Ainda a definir</span>')+'</td></tr>'}).join('');
   $('#legs').innerHTML='<details style="margin-bottom:18px"><summary>Trechos entre as cidades</summary><div class="dbody"><div class="tw"><table><thead><tr><th>Trecho</th><th>Como</th><th>Situação</th></tr></thead><tbody>'+legs+'</tbody></table></div></div></details>';
   const c=COUNTRIES[curCountry]; let h='';
   for(const k of c.cities){
     const s=by[k], city=CITIES[k], days=dayList(s);
     if(k==='lisboa') days.unshift({...FLIGHT_DAY,date:addD(s.start,-1)});
-    h+='<div class="city"><div class="city-h"><h3>'+city.name+'</h3><span class="chip">'+dm(s.start)+' a '+dm(s.end)+'</span><span class="chip">'+s.nights+' noites</span>'+(s.ex&&s.ex.paid?'<span class="chip ok">Hospedagem paga</span>':'<span class="chip todo">Hospedagem a pagar</span>')+'</div>';
+    h+='<div class="city"><div class="city-h"><h3>'+city.name+'</h3><span class="chip">'+dm(s.start)+' a '+dm(s.end)+'</span><span class="chip">'+s.nights+' noites</span><span class="chip">Check-in '+CHECKIN[k]+'h</span>'+(s.ex&&s.ex.paid?'<span class="chip ok">Hospedagem paga</span>':'<span class="chip todo">Hospedagem a pagar</span>')+'</div>';
     h+=days.map(d=>{const dn=Math.round((d.date-pd(SD.base))/864e5);
       return '<div class="day"><div class="dt"><b class="num">'+d.date.getUTCDate()+'</b>'+WD[d.date.getUTCDay()]+' · '+MO[d.date.getUTCMonth()]+'<span>Dia '+dn+'</span></div><div><h4>'+esc(d.t)+'</h4>'+
         d.it.map(i=>'<div class="it"><span class="dot '+(i[2]===P?'plan':'')+'" title="'+(i[2]===P?'Na planilha':'Sugestão')+'"></span><span class="hr">'+esc(i[0])+'</span><span>'+esc(i[1])+'</span></div>').join('')+'</div></div>'}).join('')+'</div>';

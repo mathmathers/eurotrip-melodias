@@ -35,7 +35,7 @@ for cat, a, b in secs:
             continue
         if not D.cell(r, 5).value and any(w in name.lower() for w in ['genebra', 'suíça', 'atenas', 'santorini']):
             continue
-        ex.append(dict(cat=cat, name=name.strip().replace('Commmo', 'Como').replace('Senna', 'Sena'),
+        ex.append(dict(cat=cat, name=name.strip().replace('Commmo', 'Como').replace('Commo', 'Como').replace('Senna', 'Sena'),
                        qty=D.cell(r, 4).value or 0, unit=D.cell(r, 5).value or 0, cur=D.cell(r, 6).value or 'Real',
                        method=D.cell(r, 10).value or '', paid=D.cell(r, 11).value is True, obs=D.cell(r, 12).value or ''))
 if len(ex) < 5:
@@ -53,6 +53,10 @@ for r in range(3, 18):
     city = city_by_name.get(n) or city_by_fill.get(P.cell(r, 1).fill.fgColor.rgb, '')
     if n.startswith('Catedral'):
         city = 'Florença'
+    if n.startswith('Sintra'):
+        city = 'Lisboa'
+    if n.startswith('Lago'):
+        city = 'Milão'
     ps.append(dict(name=n.replace('Commo', 'Como').replace('Senna', 'Sena'), city=city, qty=P.cell(r, 3).value or 0,
                    unit=P.cell(r, 4).value or 0, cur=P.cell(r, 5).value or 'Euro', method=P.cell(r, 9).value or '',
                    paid=P.cell(r, 10).value is True, obs=P.cell(r, 11).value or ''))

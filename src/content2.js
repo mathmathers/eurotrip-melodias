@@ -1,7 +1,7 @@
 /* ===== jantares ===== */
 const DINNERS = {
- lisboa:{0:'Casas de fado em Alfama: Clube de Fado, A Baiuca ou Tasca do Chico (reservar)',1:'Cervejaria Ramiro (frutos do mar, chegar cedo), Taberna da Rua das Flores ou Time Out Market'},
- roma:{0:'Da Enzo al 29, em Trastevere, ou Armando al Pantheon (reservar com antecedência)',1:'Hostaria Dino e Tony, no bairro Prati, perto do Vaticano (massas romanas)',2:'Ai Tre Scalini, em Monti (vinhos e petiscos), ou La Taverna dei Fori Imperiali',3:'Roscioli Salumeria con Cucina (reservar) ou a pizzaria Da Baffetto'},
+ lisboa:{1:'Cervejaria Ramiro (frutos do mar, chegar cedo), Taberna da Rua das Flores ou Time Out Market'},
+ roma:{0:'Ai Tre Scalini, em Monti (vinhos e petiscos), ou La Taverna dei Fori Imperiali, perto do Coliseu',2:'Hostaria Dino e Tony, no bairro Prati, perto do Vaticano (massas romanas)',3:'Roscioli Salumeria con Cucina (reservar), a pizzaria Da Baffetto ou Da Enzo al 29, em Trastevere'},
  florenca:{0:'Trattoria Za-Za ou Il Latini (bistecca alla fiorentina; reservar)',1:'Trattoria Cammillo ou Osteria Santo Spirito, no Oltrarno',2:'Trattoria Sostanza (clássico florentino; reservar)',3:'Jantar leve no Mercato Centrale, com várias opções no mesmo salão'},
  veneza:{0:'Cantina Do Mori (cicchetti perto de Rialto) ou Osteria alle Testiere (reservar)',1:'Osteria Al Squero (cicchetti ao lado do estaleiro de gôndolas) ou Ai Promessi Sposi, em Cannaregio',2:'Al Timon (aperitivo à beira do canal) ou Antiche Carampane (frutos do mar; reservar)'},
  milao:{0:'El Brellin, junto ao canal dos Navigli',1:'Trattoria Milanese (ossobuco e risoto alla milanese) ou Savini, na Galleria (clássico e mais caro)',2:'Ratanà (cozinha lombarda moderna) ou uma fatia na Pizzeria Spontini'},
@@ -20,7 +20,8 @@ const PEND = [
  {g:'Documentos e obrigações', id:'pid', t:'Carteira de Motorista Internacional (PID)', w:'Para quem vai dirigir em Florença. Na Itália leve a CNH original junto com a PID; muitas locadoras não aceitam só a PID nem a CNH digital. Emitida no Detran.', when:'Emitir até março'},
  {g:'Documentos e obrigações', id:'carro', t:'Aluguel de carro em Florença', w:'Reserve com o cartão de crédito do motorista (caução). Cuidado com as ZTL, zonas de tráfego restrito dos centros históricos: multa automática. Confirme câmbio manual ou automático.', match:/aluguel de carro flor/, when:'Reservar até março'},
  {g:'Reservas e contratações', id:'lis-rom', t:'Voo Lisboa → Roma', w:'Ainda não consta nas Despesas. Sem ele a viagem não fecha entre Portugal e Itália.', when:'Quanto antes'},
- {g:'Reservas e contratações', id:'ven-mil', t:'Trem Veneza → Milão', w:'Ainda não consta nas Despesas (cerca de 2h30 de trem).', when:'Até abril'},
+ {g:'Reservas e contratações', id:'catac', t:'Catacumbas de São Calixto fecham às quartas', w:'O dia 12/05/2027 é quarta-feira. Trocar o dia ou visitar as Catacumbas de São Sebastião (Via Ápia, abertas de segunda a sábado).', when:'Antes de comprar o ingresso'},
+ {g:'Reservas e contratações', id:'malas', t:'Malas nos dias de chegada cedo', w:'Florença (trem chega 08:31, check-in 15h), Milão (11:26, check-in 14h) e Paris (13:22, check-in 15h). Combinar com os anfitriões ou usar guarda-volumes.', when:'1 mês antes'},
  {g:'Reservas e contratações', id:'ing', t:'Ingressos com horário marcado', w:'Vaticano, Coliseu, Galleria Borghese, Accademia, Uffizi, Última Ceia, Torre Eiffel e Louvre. A Última Ceia e a Borghese esgotam com semanas de antecedência.', when:'Assim que abrirem as vendas'},
  {g:'Recomendados', id:'chip', t:'Chip ou eSIM internacional', w:'Um por casal basta se ficarem juntos. Instalar o eSIM antes de embarcar evita fila no aeroporto.', match:/chip/, when:'Até abril'},
  {g:'Recomendados', id:'cambio', t:'Euros em espécie e Cartão Viagem Pré', w:'A planilha prevê boa parte das despesas “em dinheiro”, e o Cartão Viagem Pré está sem valor. Avise os bancos da viagem e leve um cartão reserva.', when:'1 mês antes'},
